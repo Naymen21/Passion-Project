@@ -1,0 +1,83 @@
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--green);
+  color: var(--green-ink);
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 0 0 var(--r-btn) 0;
+}
+.skip:focus { left: 0; }
+
+/* --- nav: 64px, over the scene, no band of its own --- */
+.nav {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 10;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  /* A short scrim so the wordmark holds against the painted sky
+     without putting a hard bar across the top of the scene. */
+  background: linear-gradient(
+    to bottom,
+    rgba(13, 20, 32, 0.72) 0%,
+    rgba(13, 20, 32, 0) 100%
+  );
+}
+.navInner {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-inline-start: auto;
+}
+.navLink {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  transition: color 120ms linear;
+}
+.navLink:hover { color: var(--text); }
+
+@media (max-width: 860px) {
+  .navLinks { display: none; }
+  .navInner { justify-content: space-between; }
+}
+
+/* --- footer --- */
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--page);
+  padding-block: 42px;
+}
+.footerInner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 38px;
+  flex-wrap: wrap;
+}
+.footerBrand {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 42ch;
+}
+.footerLine {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.footerLinks {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+}

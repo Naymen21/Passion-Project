@@ -1,0 +1,89 @@
+/* Bands, not vignettes. Every scene reads as horizontal strata: sky,
+   far range, mid mass, dither transition, ground, dark floor. Hard
+   edges only — no anti-aliasing, no soft brushes, nothing rounded. */
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 116px;
+  background: linear-gradient(
+    to bottom,
+    var(--sky) 0%,
+    var(--sky) 34%,
+    var(--sky-low) 34%,
+    var(--sky-low) 52%,
+    var(--mid) 52%,
+    var(--mid) 68%,
+    var(--ground) 68%,
+    var(--ground) 100%
+  );
+}
+
+/* Sun: a square with a flat ring shadow. Never a circle, never a glow. */
+.sun {
+  position: absolute;
+  left: 16%;
+  top: 12px;
+  width: 20px;
+  height: 20px;
+  background: var(--sun);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sun) 28%, transparent);
+}
+
+/* Far range — steps in 8–10% increments. */
+.range {
+  position: absolute;
+  inset-inline: 0;
+  top: 26%;
+  height: 30%;
+  background: var(--range);
+  clip-path: polygon(
+    0% 100%, 0% 62%, 8% 62%, 8% 44%, 17% 44%, 17% 70%,
+    26% 70%, 26% 30%, 35% 30%, 35% 56%, 44% 56%, 44% 38%,
+    53% 38%, 53% 66%, 62% 66%, 62% 46%, 71% 46%, 71% 24%,
+    80% 24%, 80% 58%, 89% 58%, 89% 40%, 100% 40%, 100% 100%
+  );
+}
+
+/* Mid mass — a second silhouette, offset so the steps never line up. */
+.mass {
+  position: absolute;
+  inset-inline: 0;
+  top: 44%;
+  height: 26%;
+  background: var(--mid);
+  clip-path: polygon(
+    0% 100%, 0% 48%, 10% 48%, 10% 72%, 20% 72%, 20% 34%,
+    30% 34%, 30% 60%, 40% 60%, 40% 42%, 50% 42%, 50% 76%,
+    60% 76%, 60% 50%, 70% 50%, 70% 28%, 80% 28%, 80% 64%,
+    90% 64%, 90% 46%, 100% 46%, 100% 100%
+  );
+}
+
+/* 4px dither strip at the horizon — the transition between mass and ground. */
+.dither {
+  position: absolute;
+  inset-inline: 0;
+  top: 64%;
+  height: 8px;
+  background: repeating-conic-gradient(
+    var(--mid) 0% 25%,
+    var(--ground) 0% 50%
+  );
+  background-size: 8px 8px;
+}
+
+/* Dark floor at the bottom. */
+.floor {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 22px;
+  background: var(--floor);
+  clip-path: polygon(
+    0% 100%, 0% 40%, 12% 40%, 12% 16%, 24% 16%, 24% 52%,
+    36% 52%, 36% 28%, 48% 28%, 48% 8%, 60% 8%, 60% 44%,
+    72% 44%, 72% 20%, 84% 20%, 84% 56%, 100% 56%, 100% 100%
+  );
+}

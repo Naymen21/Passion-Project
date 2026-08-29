@@ -1,0 +1,74 @@
+/* The hero scene and the seam beneath it.
+
+   The blend is measured, not guessed: the mean colour of the video's
+   bottom rows is #343D21 and holds steady across all 600 frames, so the
+   fade resolves to exactly that value and the ground band below starts
+   from the same one. From there it walks down through the scene-floor
+   token to the page. */
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 78vh;
+  overflow: hidden;
+  background: #1878AD; /* sky, so a slow load never flashes black */
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px; /* covers subpixel rounding at the join */
+  height: 34%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(52, 61, 33, 0) 0%,
+    rgba(52, 61, 33, 0.35) 38%,
+    rgba(52, 61, 33, 0.82) 72%,
+    #343D21 100%
+  );
+}
+
+/* Autoplaying motion that runs longer than five seconds needs a control. */
+.control {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  z-index: 2;
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  background: rgba(13, 20, 32, 0.55);
+  color: var(--text);
+  border: 1px solid rgba(248, 250, 252, 0.35);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms linear, background-color 120ms linear;
+  backdrop-filter: blur(3px);
+}
+.media:hover .control,
+.control:focus-visible { opacity: 1; }
+.control:hover { background: rgba(13, 20, 32, 0.8); }
+
+/* Touch has no hover, so the control is always available there. */
+@media (hover: none) {
+  .control { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .media {
+    aspect-ratio: 4 / 3;
+    max-height: 62vh;
+  }
+  .fade { height: 40%; }
+}

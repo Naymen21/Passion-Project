@@ -1,0 +1,259 @@
+/* ============================================================
+   Curiora — design tokens
+   Every value here is literal, taken from Design Template v1.
+   Do not substitute a near neighbour.
+   ============================================================ */
+
+:root {
+  /* --- shell --- */
+  --page:        #0D1420;  /* outermost */
+  --frame:       #141C2B;  /* app window */
+  --card:        #1E2A3D;  /* default surface */
+  --raised:      #27374F;  /* tile inside a card */
+  --well:        #16202F;  /* progress track, locked node */
+  --border:      #33465F;  /* 1px, everywhere */
+  --border-strong:#5A7A9E; /* emphasis card */
+  --scene-floor: #17321F;  /* grass silhouette */
+
+  /* --- text --- */
+  --text:        #F8FAFC;
+  --text-2:      #CBD5E1;
+  --text-muted:  #8FA3BC;
+
+  /* --- accents outside the branch system --- */
+  --lime:        #A3E635;  /* eyebrow label, every page */
+  --gold:        #FBBF24;  /* XP, always */
+  --green:       #4ADE80;  /* primary action */
+  --green-base:  #1F9E52;  /* 4px button underside */
+  --green-ink:   #06280F;
+  --gold-base:   #B7860B;
+  --gold-ink:    #2E1D00;
+  --rose:        #FB7185;  /* returned — there is no red */
+
+  /* --- connector when unearned --- */
+  --connector:   #1A2536;
+
+  /* --- video blend anchor: measured mean of the hero's bottom rows --- */
+  --hero-floor:  #343D21;
+
+  /* --- radius --- */
+  --r-frame: 16px;
+  --r-card:  14px;
+  --r-btn:   10px;
+  --r-pill:  999px;
+  --r-chip:  4px;
+
+  /* --- elevation: hard offset, never a blur --- */
+  --lift: 0 6px 0 rgba(0, 0, 0, 0.35);
+
+  /* --- layout --- */
+  --max:    1200px;
+  --gutter: 26px;
+}
+
+/* ============================================================
+   Reset
+   ============================================================ */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-poppins), "Poppins", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, video, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   Type roles — three families, each with one job
+   ============================================================ */
+
+/* Silkscreen: display & numerals only. Never a sentence, never
+   body copy, never a button label, never below 9px. */
+.pixel {
+  font-family: var(--font-silkscreen), "Silkscreen", monospace;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Lora: long-form reading only. */
+.prose {
+  font-family: var(--font-lora), "Lora", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 68ch;
+  color: var(--text-2);
+}
+
+/* ============================================================
+   Shared primitives
+   ============================================================ */
+
+.shell {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* --- 07.1 Wordmark --- */
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.wordmark__square {
+  width: 24px;
+  height: 24px;
+  background: var(--green);
+  box-shadow: inset 0 -7px 0 var(--green-base);
+  flex: none;
+  /* 0px radius: pixel-art element */
+}
+.wordmark__name {
+  font-family: var(--font-silkscreen), "Silkscreen", monospace;
+  font-size: 14px;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+
+/* --- 07.2 Buttons — four kinds, one green per page --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: var(--r-btn);
+  cursor: pointer;
+  transition: background-color 120ms linear;
+  white-space: nowrap;
+}
+.btn--hero { padding: 15px 30px; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3); }
+
+.btn--green { background: var(--green); color: var(--green-ink); border-bottom: 4px solid var(--green-base); }
+.btn--green:hover { background: var(--lime); }
+
+.btn--gold  { background: var(--gold);  color: var(--gold-ink);  border-bottom: 4px solid var(--gold-base); }
+.btn--gold:hover { background: #FCD34D; }
+
+.btn--slate { background: var(--raised); color: var(--text); border-bottom: 4px solid #1A2536; }
+.btn--slate:hover { background: #33465F; }
+
+/* Translucent outline: for use over a scene, and only there. */
+.btn--ghost {
+  background: rgba(13, 20, 32, 0.55);
+  color: var(--text);
+  border: 1px solid rgba(248, 250, 252, 0.45);
+  border-bottom: 4px solid rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px);
+}
+.btn--ghost:hover { background: rgba(13, 20, 32, 0.75); }
+
+/* --- 07.3 Eyebrow + section head --- */
+.eyebrow {
+  font-family: var(--font-silkscreen), "Silkscreen", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.sectionHead__title {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.sectionHead__aside {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-align: right;
+  max-width: 34ch;
+}
+
+/* --- 07.4 Pills and chips --- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-silkscreen), "Silkscreen", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 6px 11px;
+  border-radius: var(--r-pill);
+  text-transform: uppercase;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--raised);
+  border-radius: var(--r-card);
+  padding: 10px 16px;
+}
+.chip__square {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  /* unrounded — this is what makes it read as game furniture */
+}
+.chip__text {
+  font-family: var(--font-silkscreen), "Silkscreen", monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+/* --- 07.6 Progress bar --- */
+.progress {
+  height: 10px;
+  background: var(--well);
+  border-radius: 999px;
+  overflow: hidden;
+  flex: 1;
+}
+.progress__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 400ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
