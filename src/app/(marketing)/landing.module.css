@@ -19,20 +19,20 @@
   background: var(--page);
 }
 
-/* The seam. HeroVideo resolves its bottom edge to #343D21, the measured
+/* The seam. HeroVideo resolves its bottom edge to #393F20, the measured
    mean of the film's own last rows; this band opens on the same value,
-   so there is no line where one ends and the other starts. From there it
-   walks through the scene-floor token to the page colour. */
+   so there is no line where one ends and the other starts. It then gets
+   out of the way quickly — the earlier version lingered in the greens
+   for the band's whole height and read as murk under the text. */
 .ground {
   background: linear-gradient(
     to bottom,
     var(--hero-floor) 0%,
-    #2A3A20 22%,
-    var(--scene-floor) 48%,
-    #10241C 74%,
+    #2B3520 30%,
+    #15221C 64%,
     var(--page) 100%
   );
-  padding-block: 38px 56px;
+  padding-block: 40px 56px;
   margin-top: -1px;
 }
 
