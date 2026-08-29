@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins, Lora, Silkscreen } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 /* Three families, each with one job. The pixel face never carries a
@@ -52,6 +53,7 @@ export default function RootLayout({
         className={`${poppins.variable} ${lora.variable} ${silkscreen.variable}`}
       >
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );
